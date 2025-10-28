@@ -1,0 +1,871 @@
+:root {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #e9ecef;
+    --text-color: #212529;
+    --accent-color: #007bff;
+    --link-color: #495057;
+    --glow-color: rgba(0,123,255,0.5);
+    --shadow-color: rgba(0,0,0,0.15);
+    --card-bg-alpha: 0.1;
+    --card-border-alpha: 0.1;
+    --card-shadow-alpha: 0.1;
+    --header-bg-alpha: 0.1;
+    --card-bg:rgba(255, 255, 255, 0.5);
+    --for-hr:black;
+    --highlighted-item:rgba(173, 216, 230, 0.043);
+    --footer-bg-color:rgba(173,216,230,0.3);
+    --input-inside-color:rgba(173, 175, 230, 0.15);
+    --input-inside-color-focus : rgba(173, 216, 230, 0.2);
+}
+
+/* :root[data-theme='light'] {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #e9ecef;
+    --text-color: #212529;
+    --accent-color: #007bff;
+    --link-color: #495057;
+    --glow-color: rgba(0,123,255,0.5);
+    --shadow-color: rgba(0,0,0,0.15);
+    --card-bg-alpha: 0.5;
+    --card-border-alpha: 0.5;
+    --card-shadow-alpha: 0.1;
+    --header-bg-alpha: 0.5;
+} */
+
+/* --- DARK THEME OVERRIDES --- */
+[data-theme='dark'] {
+    /* Your requested dark theme colors */
+     --bg-primary: #1f242d;         /* Main background color (Deep Charcoal) */
+    --bg-secondary: #282f3a;     /* Card/Section background color (Slightly Lighter Charcoal) */
+    --text-color: #eef2f6;       /* Main text color (Soft Light Gray) */
+    --accent-color: #007bff;     /* Button/Highlight color (Original Vibrant Blue) */
+    --link-color: #9cc3ff;       /* Link color (Lighter Blue) */
+    --glow-color: rgba(0,123,255,0.1); /* Accent glow/shadow */
+    --button-text-color: #eef2f6; /* Button text color */
+    --shadow-color: rgba(0,0,0,0.15);
+    --card-bg-alpha: 0.07;
+    --card-border-alpha: 0.9;
+    --card-shadow-alpha: 0.9;
+    --header-bg-alpha: 0.1;
+    --card-bg:#1f242d;
+    --for-hr:rgba(253, 253, 253, 0.459);
+    --highlighted-item:#1f242d3a;
+    --footer-bg-color:rgba(44, 55, 58, 0.349);
+    --input-inside-color:#1c1f27cb;
+    --input-inside-color-focus : #0b0c0eb2;
+
+    
+}
+
+* { margin:0; padding:0; box-sizing:border-box; transition: all 0.3s ease; }
+body { font-family: 'Montserrat', sans-serif; background: var(--bg-primary); color: var(--text-color); line-height:1.6;}
+h1,h2,h3 { font-family:'Lora', serif; font-weight:700;}
+a { text-decoration:none; }
+
+/* Container */
+.container { width:90%; max-width:1200px; margin:0 auto; }
+
+/* Cards */
+/* Changed the RGB value here from 26,34,53 to 173,216,230 (light blue) */
+.card { border-radius:15px; background: rgba(173,216,230,var(--card-bg-alpha)); backdrop-filter:blur(20px); border:1px solid rgba(85,170,255,var(--card-border-alpha)); box-shadow:0 10px 30px var(--shadow-color); }
+.card:hover { transform:translateY(-3px); box-shadow:0 15px 40px rgba(0,0,0,0.6); }
+
+/* Header */
+header { margin-top: 20px; position:absolute; top:0.5rem; left:50%; transform:translateX(-50%); width:80%; max-width:1100px; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; 
+    border:1px solid rgba(85,170,255,var(--card-border-alpha));
+/* Changed the RGB value here from 26,34,53 to 173,216,230 (light blue) */
+background: rgba(173,216,230,var(--header-bg-alpha)); backdrop-filter:blur(25px); border-radius:20px; 
+ box-shadow:0 8px 25px var(--shadow-color);
+  z-index:1000; }
+header.scrolled { padding:0.8rem 2rem; top:0; border-radius:0; width:100%; box-shadow:0 5px 20px var(--shadow-color); }
+.nav-content { display:flex; justify-content:space-between; align-items:center; width:100%; }
+.logo { font-size:2.2rem; font-weight:700; color:var(--accent-color); text-shadow:0 0 10px var(--glow-color); transition:all 0.3s ease;}
+.logo:hover { transform:scale(1.05); text-shadow:0 0 20px var(--glow-color);}
+.nav-links { list-style:none; display:flex; align-items:center;  }
+/* .nav-links li { margin:10px 10px; } */
+.nav-text-link { font-size:1.1rem; font-weight:570; color:#3394fc; padding:0.5rem 0.8rem; border-radius:12px; transition:all 0.3s ease; }
+.nav-text-link:hover { background: rgba(85,170,255,0.2); box-shadow:0 0 12px var(--glow-color); color:var(--accent-color); transform:translateY(-2px);}
+/* Changed the RGB value here from 26,34,53 to 173,216,230 (light blue) */
+.btn-icon { border:1px solid rgba(85,170,255,0.4); border-radius:50%; padding:8px 12px; font-size:1.3rem; background: rgba(173,216,230,0.3); backdrop-filter: blur(12px); cursor:pointer; color:var(--text-color); transition: all 0.3s ease; margin-left:1.5rem;}
+.btn-icon:hover { background: rgba(85,170,255,0.25); color:var(--accent-color); box-shadow:0 0 15px var(--glow-color); transform:scale(1.1); }
+
+/* Hero */
+/* Hero */
+.hero { 
+    display:flex; 
+    margin-top: -70px; 
+    justify-content:center; 
+    align-items:center; 
+    padding:14rem 2rem 7rem 2rem; 
+    position:relative; 
+    overflow:hidden; 
+    background: var(--bg-primary); 
+    /* height: 100vh; */
+    /* background-color: #212529; */
+    
+}
+
+
+
+/* Hero content */
+.hero-content { 
+    width:80%; max-width:1100px; 
+    height: 76vh; 
+    padding:4.5rem 3rem; 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    text-align:center; 
+    position:relative; 
+    z-index:2;
+
+}
+
+/* Hero title underline animation */
+.hero-title { 
+    font-size:4rem; 
+    color:var(--accent-color); 
+    margin-bottom:1rem;
+    margin-top: -11px; 
+    position: relative;
+}
+.hero-title::after {
+    content:'';
+    position:absolute;
+    left:50%;
+    bottom:-10px;
+    transform:translateX(-50%);
+    width:100%;
+    height:4px;
+    background: var(--accent-color);
+    border-radius:2px;
+    transition: width 0.5s ease-in-out;
+    animation: rotateShapes 5s linear infinite;
+}
+/* .hero-title:hover::after {
+    box-shadow: rgba(0,123,255,0.5);
+    width:100%;
+} */
+ @keyframes rotateShapes {
+    0% {  width:0%}
+    100% {  width:100%}
+}
+
+/* Hero subtitle */
+.hero-subtitle { 
+    margin-top: 40px;
+    font-size:1.3rem; 
+    margin-bottom:4.7vh; 
+    color:var(--text-color);
+}
+
+/* Hero button */
+.btn.hero-btn { 
+    padding:1rem 2.5rem; 
+    font-weight:bold; 
+    font-size:1.1rem; 
+    border-radius:50px; 
+    background:var(--accent-color); 
+    color:var(--text-color); 
+    border:2px solid var(--accent-color); 
+    cursor:pointer; 
+    transition:all 0.3s ease;
+    margin-top: 21px;
+    margin-bottom: -30px;
+}
+.btn.hero-btn:hover { 
+    background:transparent; 
+    color:var(--accent-color); 
+    transform:scale(1.05); 
+}
+
+/* Rotation animation */
+@keyframes rotateShape {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+}
+
+/* --- Rotating / floating triangles --- */
+.triangle {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: var(--accent-color);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    opacity: 0.12;
+    z-index: 1; /* Behind hero content */
+    animation: rotateTriangle 25s linear infinite;
+    filter: blur(2px); /* Soft blur */
+}
+
+/* Individual positions & sizes */
+.triangle1 { top: 50px; left: 20px; width: 100px; height: 100px; animation-duration: 30s; }
+.triangle2 { top: 120px; right: -30px; width: 180px; height: 180px; animation-duration: 20s; }
+.triangle3 { bottom: 30px; left: 50px; width: 140px; height: 140px; animation-duration: 28s; }
+.triangle4 { bottom: 180px; right: 60px; width: 80px; height: 80px; animation-duration: 35s; }
+.triangle5 { bottom: 400px; left: 90px; width:80px; height: 80px; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); animation-duration: 28s; }
+.triangle6 { bottom: 428px; right: 100px; width: 80px; height: 70px; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); animation-duration: 35s; }
+
+/* Rotation animation */
+@keyframes rotateTriangle {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+/* --- Chef's Highlights Section --- */
+/* --- Chef's Highlights Section (Fading Carousel) --- */
+.chef-highlights {
+    width: 100%;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    display: flex; /* Use flexbox to center content */
+    flex-direction: column;
+    align-items: center;
+}
+
+.highlights-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+/* The Underline Style */
+.highlights-underline {
+    width: 210px; /* Small centered underline */
+    height: .7px;
+    background: var(--for-hr);
+    margin-bottom: 1rem;
+    border-radius: 2px;
+}
+
+/* Container for stacking and defining height */
+/* Container for stacking and defining height */
+.highlights-container {
+    position: relative; 
+    height: 2.5rem; /* Fixed height to prevent jumping */
+    width: 90%; 
+    max-width: 400px; 
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/* Base style for all highlight items (Card Look and Stacking) */
+.highlight-item1, 
+.highlight-item2, 
+.highlight-item3 {
+    /* Apply Card Styling */
+    /* border-radius: 12px;  */
+    background: var(--highlighted-item); 
+    /* backdrop-filter: blur(15px); */
+    /* border: 1px solid rgba(85,170,255,0.3); */
+    /* box-shadow: 0 5px 20px var(--shadow-color); */
+    
+    /* Stacking and Positioning */
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%); 
+    /* width: 100%; */
+    
+    /* Layout and Text */
+    /* padding: 1rem 2rem; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    
+    /* Animation Properties */
+    opacity: 0; /* Start hidden */
+    animation-name: highlight-fade;
+    animation-duration: 6s; /* Total cycle time (3 items * 3 seconds each) */
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+/* Sequential Delay for each item */
+/* Sequential Delay for each item (4s apart) */
+.highlight-item1 {
+    animation-delay: 2s;
+}
+
+.highlight-item2 {
+    animation-delay: 4s; /* Starts 4 seconds into the cycle */
+}
+
+.highlight-item3 {
+    animation-delay: 6s; /* Starts 8 seconds into the cycle */
+}
+
+/* New Keyframes for 12s Cycle */
+@keyframes highlight-fade {
+    /* Slot 1 (0% to 33.33%): Item 1 active */
+    
+    /* 0% (0s) */
+    0% { opacity: 0; } 
+
+    /* 4.16% (~0.5s): Fade In Complete */
+    4.16% { opacity: 1; } 
+
+    /* 29.16% (~3.5s): Start Fade Out */
+    29.16% { opacity: 1; } 
+
+    /* 33.33% (4s): Fade Out Complete */
+    33.33% { opacity: 0; } 
+
+    /* Item remains hidden for the rest of the cycle (33.34% to 100%) */
+    100% { opacity: 0; }
+}
+
+.highlight-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.highlight-price {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+/* No need for highlight-item.card specific overrides now */
+
+/* Adjust the hero-content padding to make space for the new content */
+.hero-content { 
+    /* ... existing styles ... */
+    
+    height: auto; /* Change from fixed 76vh to auto to fit content */
+    padding:4.5rem 3rem 3rem 3rem; /* Add more bottom padding */
+    /* ... rest of the existing styles ... */
+}
+
+/* Media query adjustment for smaller screens */
+@media(max-width:600px){
+    .highlights-grid {
+        flex-direction: column; /* Stack cards vertically on small screens */
+        gap: 1rem;
+    }
+    .highlight-item.card {
+        max-width: 100%;
+    }
+}
+
+
+/* Menu Section */
+/* Menu Section */
+.section { 
+    background: var(--bg-primary);
+    padding: 0rem 2rem 4rem 2rem; 
+    position: relative; /* KEY: For containing the absolute shapes */
+    overflow: hidden; /* Ensure shapes don't leak out */
+}
+/* ... existing h2 and section-description styles ... */
+
+/* .section h2 { text-align:center; font-size:4rem; margin-bottom:2rem;color:var(--accent-color);} */
+.section h2 { 
+    text-align:center; 
+    font-size:4rem; 
+    margin-bottom:2rem;
+    color:var(--accent-color);
+    position: relative; /* KEY: Allows positioning of pseudo-elements */
+}
+.section h2::before,
+.section h2::after {
+    content: '';
+    position: absolute;
+    /* This creates the appearance of a small, glowing star */
+    width: 11px; /* Size of the sparkle core */
+    height: 11px;
+    background-color: var(--accent-color);
+    border-radius: 0%;
+    /* Add a multi-layered box-shadow for a soft glow and sparkle shape */
+    box-shadow: 
+        0 0 2px var(--glow-color),       /* Soft glow around the circle */
+        0 0 2px var(--accent-color);  /* Stronger center glow */
+        /* 0 -15px 0 -4px var(--accent-color), */
+        /* 0 15px 0 -4px var(--accent-color),   */
+        /* -15px 0 0 -4px var(--accent-color),  */
+        /* 15px 0 0 -4px var(--accent-color);   */
+    
+    /* Animation to make it slightly shimmer */
+    animation: sparkle 2s infinite alternate;
+}
+
+/* Position the first sparkle on the left */
+.section h2::before {
+    top: 49px; /* Adjust vertical position */
+    left: 270px; /* Adjust horizontal position */
+}
+
+/* Position the second sparkle on the right */
+.section h2::after {
+    top: 49px; /* Adjust vertical position */
+    right: 270px; /* Adjust horizontal position */
+    animation-delay: 0.5s; /* Stagger the animation */
+}
+
+/* Keyframes for the subtle shimmer effect */
+@keyframes sparkle {
+    0% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+    100% { transform: scale(1.1) rotate(350deg); opacity: 1; }
+}
+
+.section-description { text-align:center; margin-bottom:4.3rem; font-size:1.3rem; color:var(--text-color);font-weight: 500;opacity: 80%;}
+
+.menu-grid { 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); 
+    gap:2.5rem;
+    position: relative; /* Ensure menu items are above shapes */
+    z-index: 5;
+    
+}
+hr{
+    margin: 60px;
+    margin-top: -20px;
+    background-color: var(--for-hr);
+    
+}
+.menu-item.card { 
+    /* NEW LOOK: Glass Card with a distinct White Title Bar */
+    opacity:1; /* Keep them visible by default */
+    transform:none; /* Reset the animation from the old style */
+    padding: 0; /* Remove padding from the main card container */
+    overflow: hidden;
+    /* Use a slightly darker shadow for definition */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    /* background: var(--card-bg); */
+    background-color: rgba(173, 216, 230, var(--card-bg-alpha));;
+}
+
+.menu-item.card:hover { 
+    transform: translateY(-5px); /* Enhanced hover effect */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.516); 
+}
+
+.menu-item h3 { 
+    /* White Header Bar */
+    /* background: rgba(255, 255, 255, 0.5); */
+     background: var(--card-bg);
+    /* Opaque white */
+    color: #007bffde; 
+    padding: 1rem 1.5rem;
+    margin-bottom: 0;
+    font-size: 1.3rem;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.05); /* Subtle divider */
+}
+
+.menu-item .description { 
+    /* Glass Content Area */
+    padding: 1rem 1.5rem 0.5rem 1.5rem;
+    margin-bottom: 0.5rem; 
+    font-size: 0.95rem; 
+    color: var(--text-color); 
+    
+}
+
+.menu-item .price { 
+    /* Price in Glass Content Area */
+    font-weight:700; 
+    font-size:1.1rem; 
+    color: #007bffe4; 
+    padding: 0 1.5rem 1rem 1.5rem;
+    display: block; /* Make it take up its own line */
+}
+
+/* Remove old animation classes if they exist */
+.menu-item { opacity:1; transform:translateY(0); transition: all 0.3s ease; } 
+.menu-item-visible { opacity:1; transform:translateY(0); }
+/* --- Background Shapes for Menu Section --- */
+.menu-shape {
+    /* KEY: Override absolute positioning relative to the section start */
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    
+    /* Re-positioning the shapes specifically for the Menu Section */
+    opacity: 0.08; /* Make them slightly less noticeable here */
+
+}
+
+.menu-shape.triangle1 { top: 28%; left: 3%; width: 120px; height: 120px; animation-duration: 40s; }
+.menu-shape.triangle2 { top: 10%; right: 5%; width: 160px; height: 160px; animation-duration: 25s; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);}
+.menu-shape.triangle3 { top: 450px; left: 425px; width: 90px; height: 90px; animation-duration: 32s; }
+.menu-shape.triangle4 { bottom: 10px; right: 25%; width: 90px; height: 90px; animation-duration: 38s; }
+.menu-shape.triangle5 { top: 650px; left: 25px; width: 90px; height: 90px; animation-duration: 32s; }
+.menu-shape.triangle6 { bottom: 240px; right: 10px; width: 100px; height: 100px; animation-duration: 38s; }
+
+/* Reservation Section */
+/* .reservation-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; margin-top:2rem;} */
+.reservation-grid { 
+    display:grid; 
+    grid-template-columns: minmax(auto, 600px); /* INCREASED MAX WIDTH */
+    gap: 2rem; 
+    margin-top: 2rem;
+    justify-content: center; 
+    position: relative; 
+    z-index: 5;
+    
+}
+.section-descript { text-align:center; margin-bottom:4.3rem; font-size:1.3rem; color:var(--text-color);font-weight: 500;opacity: 80%; margin-top: -20px;}
+/* --- Background Shapes for Reservation Section --- */
+.reservation-shape {
+    /* Inherit base triangle styles from .triangle class, but re-position */
+    position: absolute;
+    background: var(--accent-color);
+    opacity: 0.1; /* Reduced opacity for subtlety */
+    filter: blur(2px);
+    z-index: 1;
+}
+
+/* Style for square shapes (clip-path is in the triangle class) */
+.square-shape {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); /* Overrides triangle clip-path */
+    animation: rotateSquare 30s linear infinite;
+}
+
+@keyframes rotateSquare {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.reservation-section{
+    /* background-color: #212529; */
+    margin-top: 3rem;
+}
+
+/* Individual positions & sizes for reservation shapes */
+.reservation-shape.triangle1 { top: 10%; left: 10%; width: 200px; height: 200px; animation-duration: 35s; }
+.reservation-shape.triangle2 { top: 25%; right: 15%; width: 140px; height: 140px; animation-duration: 25s; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);}
+.reservation-shape.triangle3 { bottom: 10%; left: 5%; width:140px; height: 130px; animation-duration: 40s; }
+.reservation-shape.triangle4 { bottom: 29%; right: 4%; width: 160px; height: 130px; animation-duration: 30s; }
+.reservation-shape.triangle7 { bottom: 45%; left: 5%; width: 60px; height: 60px; animation-duration: 40s;  }
+.reservation-shape.triangle8 { bottom: 90%; right: 8%; width: 60px; height: 60px; animation-duration: 30s; }
+
+/* Square shapes positions */
+.reservation-shape.triangle5 { top: 48%; left: 23%; width: 90px; height: 90px; animation-duration: 45s; }
+.reservation-shape.triangle6 { bottom: 4%; right: 26%; width: 100px; height: 100px; animation-duration: 20s; }
+
+.reservation-form {
+    padding: 2.5rem; /* Increased padding for a better visual balance */
+    /* Add a subtle inset box-shadow to enhance the glassmorphism look */
+    box-shadow: 0 10px 30px var(--shadow-color), inset 0 0 10px rgba(255, 255, 255, 0.2); 
+}
+
+/* Style the form to center its child elements (inputs) */
+#reservationForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers the inputs horizontally */
+    padding: 30px;
+    padding-top: 40px;
+    
+}
+/* Changed the RGB value here from 26,34,53 to 173,216,230 (light blue) */
+/* .reservation-form input, .reservation-form button { width:70%; padding:0.9rem 1rem; margin-bottom:1rem; border-radius:12px; border:1px solid rgba(85,170,255,0.3); background:rgba(173,216,230,0.25); color:var(--text-color); backdrop-filter:blur(10px); font-size:1rem; display: flex; align-items: center;justify-content: center;} */
+.reservation-form input, 
+.reservation-form button { 
+    width: 100%; /* Make inputs take full width of the card's padding */
+    max-width: 500px; /* Optional: Set a max width for inputs if the card is very wide */
+    padding: 1rem; /* Slightly increased padding */
+    margin-bottom: 1.25rem; /* Increased vertical spacing between inputs */
+    border-radius: 10px; 
+    border: 1px solid rgba(0, 123, 255, 0.3); /* Used accent color for a cleaner border */
+    background: var(--input-inside-color); /* Reduced alpha for background for a clearer look */
+    color: var(--text-color); 
+    backdrop-filter: blur(15px); /* Increased blur effect */
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Focus state for inputs - makes the active input glow slightly */
+.reservation-form input:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--glow-color); 
+    background: var(--input-inside-color-focus);
+}
+/* Style for placeholder text */
+.reservation-form input::placeholder {
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+/* Explicitly set color for date/time inputs on light background */
+.reservation-form input[type="date"], 
+.reservation-form input[type="time"] {
+    color: var(--text-color);
+}
+.reservation-form button { background:var(--accent-color); border:2px solid var(--accent-color); color:var(--text-color); font-weight:bold; cursor:pointer;}
+.reservation-form button:hover { background:transparent; color:var(--accent-color); transform:scale(1.05); box-shadow:0 0 15px var(--glow-color);}
+.confirmation-message { animation:pulseGlow 1.5s infinite alternate; font-weight:bold; font-size:1.2rem; color:var(--accent-color); margin-top:15px; text-align:center; }
+
+/* Footer */
+/* --- Footer (Existing Styles - No Change Needed) --- */
+footer { 
+    padding:3rem 2rem; 
+    text-align:center; 
+    color:var(--text-color); 
+    /* ... existing background styles ... */
+    background: var(--footer-bg-color); 
+    backdrop-filter:blur(20px); 
+    border-top:1px solid rgba(85,170,255,0.2); 
+    border-radius:15px; 
+    margin-top:4rem;
+}
+footer p { margin-bottom:0.5rem; }
+
+/* --- New Footer Layout Styles --- */
+
+.footer-content {
+    display: flex;
+    flex-direction: column; /* Stack elements by default */
+    align-items: center;
+    gap: 2rem;
+}
+
+.footer-details {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1800px;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(85,170,255,0.2); /* Subtle divider */
+}
+
+.contact-info,
+.hours-info {
+    text-align: left;
+    max-width: 45%;
+}
+
+.footer-details h4 {
+    font-family: 'Lora', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    /* text-shadow: 0 0 5px var(--glow-color); */
+}
+
+.footer-details p {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.copyright-text {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 1rem;
+}
+
+/* --- Media Query for Mobile Layout --- */
+@media(max-width: 650px) {
+    .footer-details {
+        flex-direction: column; /* Stack contact and hours vertically */
+        align-items: center;
+        text-align: center;
+        gap: 2rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .contact-info,
+    .hours-info {
+        max-width: 100%;
+        text-align: center;
+    }
+}
+
+/* Animations */
+@keyframes fadeUp { 0% { opacity:0; transform:translateY(30px);} 100% { opacity:1; transform:translateY(0);} }
+@keyframes floatHero { 0%{transform:translateY(0px);} 50%{transform:translateY(15px);} 100%{transform:translateY(0px);} }
+@keyframes pulseGlow { 0% { text-shadow:0 0 10px var(--glow-color);} 100% { text-shadow:0 0 20px var(--glow-color);} }
+
+/* Mobile nav toggle */
+#nav-toggle { display:none; }
+@media(max-width:768px){
+    /* Changed the RGB value here from 26,34,53 to 173,216,230 (light blue) */
+    .nav-links { display:none; flex-direction:column; background: rgba(173,216,230,var(--card-bg-alpha)); position:absolute; top:70px; right:20px; padding:1rem 2rem; border-radius:15px; }
+    #nav-toggle { display:inline-block; }
+    .nav-links.active { display:flex; }
+}
+
+/* --- NEW Media Queries for Enhanced Mobile Responsiveness --- */
+
+/* Adjustments for tablets and large phones (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Header & Navigation Adjustments (Already handled, but adding context) */
+    header {
+        width: 95%; /* Make header slightly wider */
+        padding: 0.8rem 1.5rem;
+    }
+    .logo {
+        font-size: 1.8rem; /* Smaller logo */
+    }
+    .nav-links {
+        /* This rule is already present, ensures navigation is hidden by default */
+        display: none; 
+        flex-direction: column; 
+        right: 15px; 
+        top: 60px; /* Adjust top position to fit smaller header */
+    }
+    
+    /* Hero Section */
+    .hero {
+        padding: 10rem 1rem 5rem 1rem; /* Less top padding */
+        margin-top: 0;
+    }
+    .hero-content {
+        width: 100%;
+        padding: 3rem 1.5rem; /* Reduced padding inside the card */
+    }
+    .hero-title {
+        font-size: 2.5rem; /* Smaller, more manageable title */
+        margin-top: 0;
+    }
+    .hero-subtitle {
+        font-size: 1.1rem;
+        margin-top: 20px;
+        margin-bottom: 3vh;
+    }
+    .btn.hero-btn {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+
+    /* Chef Highlights Section */
+    .highlights-container {
+        max-width: 300px; /* Smaller container width */
+        height: 2rem;
+    }
+    .highlight-name, .highlight-price {
+        font-size: 1.1rem;
+    }
+
+    /* Menu Section */
+    .section h2 {
+        font-size: 3rem; /* Smaller section title */
+    }
+    /* Adjust sparkle positions relative to the smaller heading */
+    .section h2::before {
+        left: 20px; 
+        top: 35px;
+    }
+    .section h2::after {
+        right: 20px; 
+        top: 35px;
+    }
+    .section-description {
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+    }
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Ensure items take up full width if needed */
+        gap: 1.5rem;
+    }
+    hr {
+        margin: 40px 0;
+    }
+
+    /* Reservation Form */
+    .reservation-form {
+        padding: 1.5rem;
+    }
+    #reservationForm {
+        padding: 15px;
+        padding-top: 25px;
+    }
+    .reservation-form input, 
+    .reservation-form button {
+        max-width: 100%; /* Ensure they use full width of the form padding */
+    }
+    .section-descript {
+        margin-top: -10px;
+    }
+
+    /* Background Shapes (Optional: Make them smaller or move them) */
+    .triangle, .menu-shape, .reservation-shape {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Adjustments for small phones (max-width: 550px) */
+@media (max-width: 550px) {
+    /* General Container */
+    .container {
+        width: 95%;
+    }
+
+    /* Header & Navigation */
+    header {
+        width: 100%;
+        left: 0;
+        transform: none;
+        border-radius: 0;
+        top: 0;
+        padding: 0.8rem 1rem;
+        box-shadow: 0 5px 20px var(--shadow-color);
+    }
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 6rem 1rem 3rem 1rem; 
+    }
+    .hero-title {
+        font-size: 2rem;
+    }
+    .hero-title::after {
+        bottom: -5px; /* Adjust underline position */
+        height: 3px;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Menu Section */
+    .section h2 {
+        font-size: 2.5rem;
+    }
+    .section h2::before,
+    .section h2::after {
+        display: none; /* Hide sparkles on very small screens */
+    }
+    .menu-grid {
+        /* Ensure single column layout */
+        grid-template-columns: 1fr; 
+    }
+    
+    /* Footer */
+    .footer-details {
+        flex-direction: column; /* Ensure vertical stacking on very small screens */
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    .contact-info,
+    .hours-info {
+        max-width: 100%;
+        text-align: center;
+    }
+    .footer-details h4 {
+        margin-bottom: 0.5rem;
+    }
+
+    /* Hide smaller shapes for cleaner look */
+    .triangle1, .triangle3, .triangle4, .triangle5, .triangle6 {
+        display: none;
+    }
+    .triangle2 {
+        width: 100px;
+        height: 100px;
+    }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria Bistro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-content">
+            <a href="#" class="logo">Aetheria Bistro</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-text-link">Home</a></li>
+                    <li><a href="#menu" class="nav-text-link">Menu</a></li>
+                    <li><a href="#reservations" class="nav-text-link">Reservations</a></li>
+                    <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">☀️</button>
+                <button id="nav-toggle" class="btn-icon" aria-label="Toggle Menu">☰</button>
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+         <div class="triangle triangle1"></div>
+    <div class="triangle triangle2"></div>
+    <div class="triangle triangle3"></div>
+    <div class="triangle triangle4"></div>
+    <div class="triangle triangle5"></div>
+    <div class="triangle triangle6"></div>
+
+
+        
+        <div class="hero-content card">
+            <h1 class="hero-title">Experience Fine Dining</h1>
+            <p class="hero-subtitle">Where Fusion of Mexican Flavors Meets Elegance</p>
+            <a href="#reservations" class="btn hero-btn">Book a Table</a>
+            
+            <div class="chef-highlights">
+    <h3 class="highlights-title">Today's Highlights</h3>
+    <div class="highlights-underline"></div> <div class="highlights-container">
+        <div class="highlight-item1">
+            <p class="highlight-name">Scallops</p>
+            <span class="highlight-price">$28</span>
+        </div>
+        <div class="highlight-item2">
+            <p class="highlight-name">Wellington</p>
+            <span class="highlight-price">$42</span>
+        </div>
+        <div class="highlight-item3">
+            <p class="highlight-name">Barramundi</p>
+            <span class="highlight-price">$35</span>
+        </div>
+    </div>
+</div>
+            </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+        <div class="triangle triangle1 menu-shape"></div>
+        <div class="triangle triangle2 menu-shape"></div>
+        <div class="triangle triangle3 menu-shape"></div>
+        <div class="triangle triangle4 menu-shape"></div>
+        <div class="triangle triangle5 menu-shape"></div>
+        <div class="triangle triangle6 menu-shape"></div>
+
+        <div class="container">
+            <h2>Our Exquisite Menu </h2>
+            <p class="section-description">Where our Handcrafted dishes will delight every palate</p>
+            <hr/>
+            <div class="menu-grid">
+                <div class="menu-item card">
+                    <h3>Herb-Crusted Lamb</h3>
+                    <p class="description">Tender lamb with rosemary and garlic, served with roasted vegetables.</p>
+                    <p class="price">$28</p>
+                </div>
+                <div class="menu-item card">
+                    <h3>Truffle Risotto</h3>
+                    <p class="description">Creamy arborio rice with black truffles, parmesan, and a hint of wine.</p>
+                    <p class="price">$42</p>
+                </div>
+                <div class="menu-item card">
+                    <h3> Seared Sea Bass</h3>
+                    <p class="description">Flaky sea bass with lemon-butter sauce, seasonal greens, and microgreens garnish.</p>
+                    <p class="price">$35</p>
+                </div>
+                <div class="menu-item card">
+                    <h3>Garden Greens Salad</h3>
+                    <p class="description">Organic greens, cherry tomatoes, radishes, seeds, tossed in vinaigrette.</p>
+                    <p class="price">$18</p>
+                </div>
+                <div class="menu-item card">
+                    <h3>Smoked Salmon Tartare</h3>
+                    <p class="description">Diced smoked salmon with capers, shallots, dill, lemon oil, served with crostini.</p>
+                    <p class="price">$26</p>
+                </div>
+                <div class="menu-item card">
+                    <h3>Chocolate Fondant</h3>
+                    <p class="description">Molten chocolate cake with vanilla bean ice cream and fresh berry garnish.</p>
+                    <p class="price">$14</p>
+                </div>
+                <div class="menu-item card">
+                    <h3>Citrus Panna Cotta</h3>
+                    <p class="description">Smooth citrus panna cotta with orange, lemon zest, topped with fresh berries.</p>
+                    <p class="price">$14</p>
+                </div>
+                <div class="menu-item card">
+                    <h3>Seasonal Fruit Tart</h3>
+                    <p class="description">Buttery tart with vanilla custard, fresh fruits, finished with apricot glaze.</p>
+
+                    <p class="price">$14</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservations" class="section reservation-section">
+    <div class="triangle triangle1 reservation-shape"></div>
+    <div class="triangle triangle2 reservation-shape"></div>
+    <div class="triangle triangle3 reservation-shape"></div>
+    <div class="triangle triangle7 reservation-shape"></div>
+     <div class="triangle triangle8 reservation-shape"></div>
+    <div class="triangle triangle4 reservation-shape"></div>
+    <div class="triangle triangle5 reservation-shape square-shape"></div>
+    <div class="triangle triangle6 reservation-shape square-shape"></div>
+    
+        <div class="container">
+            <h2 class="ReserveYourTable">Reserve Your Table</h2>
+            <p class="section-descript">Secure your spot for an unforgettable dining experience.</p>
+            <hr/>
+            <div class="reservation-grid">
+                
+                <div class="reservation-form card" >
+                    <form id="reservationForm">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <input type="email" id="email" placeholder="Your Email" required>
+                        <input type="tel" id="phone" placeholder="Phone Number (Optional)">
+                        <input type="date" id="date" required>
+                        <input type="time" id="time" min="17:00" max="22:00" required>
+                        <input type="number" id="guests" placeholder="Number of Guests" min="1" max="10" required>
+                        <button type="submit" class="btn">Confirm Reservation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+        <div class="container footer-content">
+            
+            <div class="footer-details">
+                <div class="contact-info">
+                    <h4>Contact & Location</h4>
+                    <p class="address">123 Address Avenue, Address City, AD 00000</p>
+                    <p class="phone">Phone: (000) 111-2222</p>
+                    <p class="email">Email: ToBeADDedLater</p>
+                </div>
+                <div class="hours-info">
+                    <h4>Hours of Operation</h4>
+                    <p>Dinner: Tue - Sat, 5:00 PM - 10:00 PM</p>
+                    <p>Closed Sunday & Monday</p>
+                </div>
+            </div>
+            
+            <p class="copyright-text">&copy; 2025 Nikki (Aetheria Bistro) . All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
